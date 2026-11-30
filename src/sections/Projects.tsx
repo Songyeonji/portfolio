@@ -18,7 +18,7 @@ const plainText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;
 
 /** 프로젝트 상세 (모달 · A4 페이지 공용, 편집 가능) */
 function ProjectDetail({ index }: { index: number }) {
-  const { data, edit } = useEditor();
+  const { data, edit, paper } = useEditor();
   const p = data.projects[index];
   const path = `projects.${index}`;
   if (!p) return null;
@@ -33,7 +33,10 @@ function ProjectDetail({ index }: { index: number }) {
           <Editable as="p" path={`${path}.subtitle`} className="project__subtitle" optional placeholder="한 줄 설명" />
           <dl className="project__facts">
             <div><dt>기간</dt><Editable as="dd" path={`${path}.period`} placeholder="기간" /></div>
-            <div><dt>인원</dt><Editable as="dd" path={`${path}.team`} placeholder="구성" /></div>
+            {/* 인원이 비어 있으면 줄 자체를 숨김 (편집 중 웹 화면에서만 입력 칸 표시) */}
+            {(p.team || (edit && !paper)) && (
+              <div><dt>인원</dt><Editable as="dd" path={`${path}.team`} placeholder="구성" /></div>
+            )}
             <div><dt>역할</dt><Editable as="dd" path={`${path}.role`} placeholder="역할" /></div>
           </dl>
           <EditableList<LinkItem> path={`${path}.links`} className="project__links" addLabel="링크"
