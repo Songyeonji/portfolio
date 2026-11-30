@@ -260,32 +260,22 @@
       "problem": "러닝 크루에 가입하지 않아도 <b>게임처럼 계속 성장할 수 있는 러닝 앱</b>을 만들고 싶었습니다. 그런데 기록을 출발지로만 묶어 보여주니 어느 길을 자주 달렸는지 알 수 없었고, GPS가 튀면 거리도 실제와 달라질 수 있었습니다. 그래서 자주 달린 길이 지도에서 바로 보이고, 저장에 실패해도 달린 기록이 남게 만드는 데 집중했습니다. 추후 <b>크루별 대결과 랭킹 게임</b>도 추가할 예정입니다.",
       "stack": [
         {
-          "label": "App",
+          "label": "앱",
           "items": [
             "Flutter",
             "Dart",
             "Riverpod",
-            "go_router"
-          ]
-        },
-        {
-          "label": "Map",
-          "items": [
+            "go_router",
             "Naver Map",
             "OpenStreetMap",
-            "Geolocator"
-          ]
-        },
-        {
-          "label": "연동",
-          "items": [
+            "Geolocator",
             "REST API",
             "카카오·네이버·구글·Apple 로그인",
             "GitHub Actions"
           ]
         },
         {
-          "label": "Admin",
+          "label": "관리자 웹",
           "items": [
             "Next.js",
             "TypeScript",
